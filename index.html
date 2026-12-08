@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>body{margin:0}[hidden]{display:none!important}</style>
-<title>Shamcha — trading maktabi</title>
+<title>Pipora — trading maktabi</title>
+<meta name="description" content="Pipora: tradingni noldan o'zbek tilida o'rganing. Qisqa darslar, mashqlar va risk boshqaruvi.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Manrope:wght@400;600;800&display=swap">
 <style>
@@ -166,7 +167,7 @@ const ids=(u,l)=>UNITS[u].lessons[l].q.map((_,q)=>u+"-"+l+"-"+q);
 const due=()=>Object.keys(S.rev).filter(k=>S.rev[k].due<=Date.now()&&/^\d+-\d+-\d+$/.test(k)&&UNITS[k.split("-")[0]]?.lessons[k.split("-")[1]]?.q[k.split("-")[2]]);
 /* ---------- yo'l ---------- */
 function home(){
- if(!S.seen){$("#nav").hidden=true;app.innerHTML=`<h1>Shamcha</h1><div class="card">${mascot("Salom! Men Shamchaman. Tradingni noldan, shoshmasdan o'rganamiz.")}</div><div class="card"><h2>Boshlashdan oldin</h2><p>Tradingni o'rganish oylar, ko'pincha yillar oladi. Ko'pchilik chakana treyderlar pul yo'qotadi.</p><p>Bu yerda foyda va'da qilinmaydi va signal berilmaydi. Faqat bilim, mashq va intizom. Bu moliyaviy maslahat emas.</p></div><h3>Kunlik maqsadni tanlang</h3><div class="opts">${[[20,"Yengil — 20 XP"],[30,"Barqaror — 30 XP"],[60,"Jiddiy — 60 XP"]].map(g=>`<button data-g="${g[0]}">${g[1]}</button>`).join("")}</div>`;
+ if(!S.seen){$("#nav").hidden=true;app.innerHTML=`<h1>Pipora</h1><div class="card">${mascot("Salom! Men Pipoman. Tradingni noldan, shoshmasdan o'rganamiz.")}</div><div class="card"><h2>Boshlashdan oldin</h2><p>Tradingni o'rganish oylar, ko'pincha yillar oladi. Ko'pchilik chakana treyderlar pul yo'qotadi.</p><p>Bu yerda foyda va'da qilinmaydi va signal berilmaydi. Faqat bilim, mashq va intizom. Bu moliyaviy maslahat emas.</p></div><h3>Kunlik maqsadni tanlang</h3><div class="opts">${[[20,"Yengil — 20 XP"],[30,"Barqaror — 30 XP"],[60,"Jiddiy — 60 XP"]].map(g=>`<button data-g="${g[0]}">${g[1]}</button>`).join("")}</div>`;
   app.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{S.goal=+b.dataset.g;S.seen=true;save();go("home")});return}
  let open=true,h=stats();
  UNITS.forEach((u,i)=>{
